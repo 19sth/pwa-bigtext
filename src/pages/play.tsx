@@ -2,7 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 import { Button, IconButton } from "@mui/material";
-import { ChevronLeft, ChevronRight, Close } from "@mui/icons-material";
+import { ChevronLeft, ChevronRight } from "@mui/icons-material";
 import { updatePageState } from "../redux/slicePage";
 import { RootState } from "../redux/store";
 import { PLAY_FONT_FAMILY, PLAY_LINE_HEIGHT, ROUTE_PREFIX } from "../utils/constants";
@@ -168,23 +168,14 @@ export default function Play() {
         paddingBottom: "env(safe-area-inset-bottom)",
       }}
     >
-      <div className="flex items-center px-2" style={{ minHeight: 56 }}>
-        <IconButton
-          component={Link}
-          to={`${ROUTE_PREFIX}/edit/${text.id}`}
-          aria-label="Close"
-          sx={{ color: settings.textColor }}
-        >
-          <Close />
-        </IconButton>
+      <div className="flex items-center justify-center px-4" style={{ minHeight: 56 }}>
         <div
           data-testid="play-progress"
-          className="grow text-center font-bold"
+          className="text-center font-bold"
           style={{ fontSize: "1.15rem" }}
         >
           {progress}
         </div>
-        <div style={{ width: 40 }} />
       </div>
 
       <div
