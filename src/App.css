@@ -1,0 +1,8 @@
+.play-read {
+  margin: 0;
+  padding: 0;
+  white-space: pre;
+  letter-spacing: 0;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
