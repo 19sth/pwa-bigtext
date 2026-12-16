@@ -1,16 +1,16 @@
 {
   "files": {
-    "main.css": "/pwa-bigtext/static/css/main.fda6340f.css",
-    "main.js": "/pwa-bigtext/static/js/main.04433e73.js",
+    "main.css": "/pwa-bigtext/static/css/main.f48dc920.css",
+    "main.js": "/pwa-bigtext/static/js/main.dc464204.js",
     "static/js/453.714848b7.chunk.js": "/pwa-bigtext/static/js/453.714848b7.chunk.js",
     "service-worker.js": "/pwa-bigtext/service-worker.js",
     "index.html": "/pwa-bigtext/index.html",
-    "main.fda6340f.css.map": "/pwa-bigtext/static/css/main.fda6340f.css.map",
-    "main.04433e73.js.map": "/pwa-bigtext/static/js/main.04433e73.js.map",
+    "main.f48dc920.css.map": "/pwa-bigtext/static/css/main.f48dc920.css.map",
+    "main.dc464204.js.map": "/pwa-bigtext/static/js/main.dc464204.js.map",
     "453.714848b7.chunk.js.map": "/pwa-bigtext/static/js/453.714848b7.chunk.js.map"
   },
   "entrypoints": [
-    "static/css/main.fda6340f.css",
-    "static/js/main.04433e73.js"
+    "static/css/main.f48dc920.css",
+    "static/js/main.dc464204.js"
   ]
 }
