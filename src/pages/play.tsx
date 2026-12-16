@@ -2,9 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { Link, useParams } from "react-router-dom";
 import { Button, IconButton } from "@mui/material";
-import { Close } from "@mui/icons-material";
+import { ChevronLeft, ChevronRight, Close } from "@mui/icons-material";
 import { updatePageState } from "../redux/slicePage";
-import { updateSettings } from "../redux/sliceSettings";
 import { RootState } from "../redux/store";
 import { PLAY_FONT_FAMILY, PLAY_LINE_HEIGHT, ROUTE_PREFIX } from "../utils/constants";
 import {
@@ -16,10 +15,6 @@ import {
   visibleWordRange,
 } from "../utils/fitWords";
 import { measureCharWidthRatio } from "../utils/measureMono";
-
-function formatSeconds(value: number): string {
-  return Number.isInteger(value) ? `${value}s` : `${value.toFixed(1)}s`;
-}
 
 export default function Play() {
   const { id } = useParams();
@@ -119,17 +114,11 @@ export default function Play() {
       } else if (event.key === "ArrowLeft") {
         event.preventDefault();
         goBack();
-      } else if (event.key === " ") {
-        if (target instanceof HTMLElement && target.closest("button, a")) {
-          return;
-        }
-        event.preventDefault();
-        dispatch(updateSettings({ autoplay: !settings.autoplay }));
       }
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
-  }, [dispatch, goBack, goForward, settings.autoplay]);
+  }, [goBack, goForward]);
 
   useEffect(() => {
     if (!settings.autoplay) {
@@ -232,7 +221,8 @@ export default function Play() {
         </div>
         <button
           type="button"
-          aria-label="Previous words"
+          aria-hidden="true"
+          tabIndex={-1}
           onClick={goBack}
           style={{
             position: "absolute",
@@ -246,7 +236,8 @@ export default function Play() {
         />
         <button
           type="button"
-          aria-label="Next words"
+          aria-hidden="true"
+          tabIndex={-1}
           onClick={goForward}
           style={{
             position: "absolute",
@@ -260,95 +251,25 @@ export default function Play() {
         />
       </div>
 
-      <div className="flex gap-2 px-2 pb-2">
-        <Button
-          variant="outlined"
-          className="grow"
-          sx={controlStyle}
+      <div className="flex items-center justify-between px-6 pb-6">
+        <IconButton
+          aria-label="Previous words"
           onClick={goBack}
           disabled={index === 0}
           data-testid="play-prev"
+          sx={{ color: settings.textColor, width: 72, height: 72 }}
         >
-          Prev
-        </Button>
-        <Button
-          variant="outlined"
-          className="grow"
-          sx={controlStyle}
-          data-testid="play-autoplay"
-          aria-pressed={settings.autoplay}
-          onClick={() => dispatch(updateSettings({ autoplay: !settings.autoplay }))}
-        >
-          {settings.autoplay ? "Pause" : "Play"}
-        </Button>
-        <Button
-          variant="outlined"
-          className="grow"
-          sx={controlStyle}
+          <ChevronLeft sx={{ fontSize: 56 }} />
+        </IconButton>
+        <IconButton
+          aria-label="Next words"
           onClick={goForward}
           disabled={index + settings.wordsPerView >= words.length}
           data-testid="play-next"
+          sx={{ color: settings.textColor, width: 72, height: 72 }}
         >
-          Next
-        </Button>
-      </div>
-      <div className="flex items-center justify-between px-3 pb-3 text-lg">
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outlined"
-            sx={controlStyle}
-            aria-label="Fewer words"
-            disabled={settings.wordsPerView <= 1}
-            onClick={() =>
-              dispatch(updateSettings({ wordsPerView: settings.wordsPerView - 1 }))
-            }
-          >
-            −
-          </Button>
-          <span data-testid="words-per-view">
-            {settings.wordsPerView} {settings.wordsPerView === 1 ? "word" : "words"}
-          </span>
-          <Button
-            variant="outlined"
-            sx={controlStyle}
-            aria-label="More words"
-            disabled={settings.wordsPerView >= 5}
-            onClick={() =>
-              dispatch(updateSettings({ wordsPerView: settings.wordsPerView + 1 }))
-            }
-          >
-            +
-          </Button>
-        </div>
-        <div className="flex items-center gap-2">
-          <Button
-            variant="outlined"
-            sx={controlStyle}
-            aria-label="Shorter interval"
-            disabled={settings.intervalSeconds <= 0.5}
-            onClick={() =>
-              dispatch(
-                updateSettings({ intervalSeconds: settings.intervalSeconds - 0.5 })
-              )
-            }
-          >
-            −
-          </Button>
-          <span data-testid="play-interval">{formatSeconds(settings.intervalSeconds)}</span>
-          <Button
-            variant="outlined"
-            sx={controlStyle}
-            aria-label="Longer interval"
-            disabled={settings.intervalSeconds >= 5}
-            onClick={() =>
-              dispatch(
-                updateSettings({ intervalSeconds: settings.intervalSeconds + 0.5 })
-              )
-            }
-          >
-            +
-          </Button>
-        </div>
+          <ChevronRight sx={{ fontSize: 56 }} />
+        </IconButton>
       </div>
     </div>
   );
